@@ -1,0 +1,1380 @@
+:root {
+  --bg: #171326;
+  --panel: rgba(25, 20, 43, 0.94);
+  --panel-light: #302744;
+  --pink: #e58bb8;
+  --gold: #d7b76b;
+  --text: #f3edf5;
+  --muted: #bcb2c5;
+  --border: rgba(215, 183, 107, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(16, 12, 29, 0.48), rgba(16, 12, 29, 0.72)),
+    url("../assets/backgrounds/portada.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CAPÇALERA */
+
+.top {
+  width: 100%;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 13, 30, 0.82);
+}
+
+.brand {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.pill {
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--pink);
+}
+
+/* CONTINGUT */
+
+main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 24px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 460px;
+  padding: 45px 55px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  margin: auto;
+}
+
+/* TEXTOS */
+
+.eyebrow {
+  color: var(--gold);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: system-ui, sans-serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  margin: 10px 0 25px;
+}
+
+h2 {
+  font-size: 32px;
+  color: var(--gold);
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 23px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.lead {
+  max-width: 850px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+/* DIÀLEGS */
+
+.dialogue {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 35px 0;
+  padding: 20px;
+  background: rgba(9, 7, 17, 0.55);
+  border-left: 3px solid var(--pink);
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  flex: 0 0 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.speaker {
+  color: var(--pink);
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.bubble {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* BOTONS */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 15px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: #21182a;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn.secondary:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* CAMPS */
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #171326;
+  color: var(--text);
+  border: 1px solid #665875;
+  border-radius: 3px;
+  font-size: 17px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* PISTES */
+
+.hint {
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: rgba(215, 183, 107, 0.1);
+  border-left: 3px solid var(--gold);
+  color: #e9d8ad;
+}
+
+/* LLIBRE DE SÍMBOLS */
+
+.symbolbook {
+  padding: 22px;
+  margin: 25px 0;
+  background: #28213a;
+  border: 1px solid var(--border);
+}
+
+.symbolbook button {
+  margin: 5px;
+}
+
+/* MEMÒRIA I MINIJOCS */
+
+.memory-lights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(75px, 120px));
+  justify-content: center;
+  gap: 15px;
+  margin: 30px auto;
+}
+
+.memory-lights button {
+  min-height: 95px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #352b4a;
+  color: var(--text);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.memory-lights button:active {
+  background: var(--pink);
+}
+
+/* OBJECTES I ESCENES */
+
+.scene {
+  position: relative;
+  min-height: 280px;
+  margin: 25px 0;
+  background: rgba(10, 8, 20, 0.45);
+  border: 1px solid var(--border);
+}
+
+.scene-object {
+  cursor: pointer;
+}
+
+/* OPCIONS */
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.choice {
+  padding: 20px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--pink);
+  background: #40304e;
+}
+
+/* PEU */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: rgba(17, 13, 30, 0.85);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+
+/* PROVA 2 - SEQÜÈNCIA DE MEMÒRIA */
+
+.memory-lights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, 160px));
+  justify-content: center;
+  gap: 18px;
+  margin: 35px auto;
+}
+
+.light {
+  height: 120px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  opacity: 0.75;
+  cursor: pointer;
+
+  transition:
+    filter 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Quan Mira mostra la seqüència */
+
+.light.active {
+  opacity: 1;
+  filter: brightness(1.8);
+  transform: scale(1.06);
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.7),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Quan la jugadora prem un color */
+
+.light:active {
+  filter: brightness(1.5);
+  transform: scale(0.96);
+}
+
+/* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+} /* OBJECTES DE LA PROVA DELS INTRUSOS */
+
+.scene-object {
+  width: 120px;
+  height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 85px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.scene-object:hover {
+  transform: scale(1.2);
+  filter: brightness(1.3);
+}
+
+.scene-object:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+}
+
+/* =================================
+   PROVA 4 - INVASIÓ DELS DIMONIS
+================================= */
+
+.scene {
+  width: 100%;
+  min-height: 480px;
+  padding: 15px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.scene-objects {
+  width: 100%;
+  min-height: 450px;
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(100px, 1fr));
+
+  gap: 5px;
+}
+
+/* Cada icona ocupa tota la seva cel·la */
+
+.object {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 1;
+
+  color: inherit;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.object:hover {
+  transform: scale(1.15);
+  filter: brightness(1.3);
+}
+
+.object:active {
+  transform: scale(0.9);
+}
+
+/* OBJECTES ENCERTATS */
+
+.object.found {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: default;
+  transform: scale(0.85);
+}
+
+/* FEEDBACK */
+
+#fb {
+  min-height: 30px;
+  margin: 15px 0;
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+#fb.success {
+  color: #8de0a5;
+}
+
+#fb.error {
+  color: #ff9292;
+}
+
+/* ADAPTACIÓ A IPAD */
+
+@media (max-width: 700px) {
+  .scene {
+    padding: 5px;
+  }
+
+  .scene-objects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(6, 95px);
+    gap: 3px;
+  }
+
+  .object {
+    min-height: 90px;
+    font-size: clamp(48px, 11vw, 75px);
+  }
+}
+
+/* MISSIÓ 6 - PISTES DEL SEGELL */
+
+.m6-clues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.m6-clue {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 3px solid #d7b76b;
+  border-radius: 5px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.m6-order {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px auto;
+  max-width: 750px;
+}
+
+.m6-order-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m6-order-item label {
+  font-weight: bold;
+  color: #e8c879;
+}
+
+.m6-order-item select {
+  width: 100%;
+  padding: 13px;
+  font-size: 20px;
+  color: white;
+  background: #302747;
+  border: 1px solid #a78cbd;
+  border-radius: 6px;
+}
+
+/* MISSIÓ 6 - RECONSTRUCCIÓ */
+
+.m6-puzzle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  margin: 30px auto;
+  width: 100%;
+}
+
+.m6-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows: repeat(2, 110px);
+  gap: 18px;
+  justify-content: center;
+  padding: 25px;
+  border: 2px solid rgba(215, 183, 107, 0.6);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(100, 65, 150, 0.25),
+    rgba(20, 12, 40, 0.6)
+  );
+}
+
+.m6-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border: 2px dashed rgba(215, 183, 107, 0.65);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.5);
+  transition: all 0.25s ease;
+}
+
+.m6-slot .slot-number {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.m6-slot .slot-symbol {
+  font-size: 55px;
+}
+
+.m6-slot.filled {
+  border-style: solid;
+  border-color: #e8c879;
+  background: rgba(215, 183, 107, 0.2);
+  color: #ffe6a3;
+  box-shadow: 0 0 22px rgba(215, 183, 107, 0.35);
+}
+
+.m6-fragments {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+}
+
+.m6-fragment {
+  width: 85px;
+  height: 85px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: white;
+  background: rgba(100, 75, 145, 0.45);
+  border: 2px solid #b69acb;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.m6-fragment:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+.m6-fragment.placed {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.dragging-ghost {
+  opacity: 0.95;
+  transform: scale(1.12);
+  cursor: grabbing;
+}
+
+/* Adaptació per pantalles petites */
+
+@media (max-width: 700px) {
+  .m6-clues {
+    grid-template-columns: 1fr;
+  }
+
+  .m6-order {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .m6-slots {
+    grid-template-columns: repeat(3, 75px);
+    grid-template-rows: repeat(2, 75px);
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .m6-slot {
+    width: 75px;
+    height: 75px;
+  }
+
+  .m6-slot .slot-symbol {
+    font-size: 38px;
+  }
+
+  .m6-fragment {
+    width: 65px;
+    height: 65px;
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 700px) {
+  .scene-object {
+    width: 95px;
+    height: 95px;
+    font-size: 68px;
+  }
+}
+
+/* ADAPTACIÓ A IPAD I MÒBILS */
+
+@media (max-width: 700px) {
+  main {
+    padding: 18px 12px;
+  }
+
+  .screen {
+    padding: 25px 18px;
+    min-height: 400px;
+  }
+
+  .dialogue {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .avatar {
+    width: 105px;
+    height: 120px;
+    flex-basis: 105px;
+  }
+
+  .bubble {
+    font-size: 16px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
