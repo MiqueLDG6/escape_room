@@ -541,7 +541,7 @@ function m1Win() {
   winMission(
     1,
     "Has desxifrat els missatges i el segell t’ha revelat el primer fragment.",
-    "Per trobar el primer regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
+    "Per trobar el primer regal, segueix la pista: «M'amago on entres i surts».",
   );
 }
 
@@ -683,7 +683,7 @@ function memoryTap(i) {
       winMission(
         2,
         "Has superat l’entrenament de memòria de Mira i has recuperat el segon fragment.",
-        "Per trobar el segon regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
+        "Per trobar el segon regal, segueix la pista: «».",
       );
     } else {
       memLen++;
@@ -788,7 +788,7 @@ function m3Win() {
   winMission(
     3,
     "Zoey ha convertit el concert en una explosió d’energia i ha recuperat el tercer fragment.",
-    "Per trobar el tercer regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
+    "Per trobar el tercer regal, segueix la pista: «Molta roba!».",
   );
 }
 
@@ -910,7 +910,7 @@ function findObj(i) {
         winMission(
           4,
           "Has descobert tots els dimonis amagats i recuperat el quart fragment.",
-          "Per trobar el quart regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
+          "Per trobar el quart regal, segueix la pista: « Espera, este es Grogu?».",
         );
       }, 500);
     }
@@ -1043,6 +1043,37 @@ function m5Chest() {
 
         </div>
     `);
+}
+
+function findObj(i) {
+  const b = $("#obj" + i);
+
+  if (b.classList.contains("found")) return;
+
+  if (targets.includes(i)) {
+    b.classList.add("found");
+    b.disabled = true;
+
+    found++;
+
+    tone(700);
+
+    $("#foundCount").textContent = `Intrusos trobats: ${found} / 5`;
+
+    if (found === 5) {
+      setTimeout(() => {
+        winMission(
+          4,
+          "Has descobert tots els dimonis amagats i recuperat el quart fragment.",
+          "Per trobar el cinquè regal, segueix la pista: «La caixa que parla es molt ruidosa».",
+        );
+      }, 500);
+    }
+  } else {
+    $("#fb").textContent = "Aquest objecte és innocent! Continua buscant.";
+
+    tone(170);
+  }
 }
 
 // ======================================
@@ -1380,7 +1411,7 @@ function m6SetupDrag() {
           winMission(
             6,
             "Has reconstruït el Honmoon! Els sis fragments tornen a brillar i la seva màgia protegeix el món!",
-            "L'últim regal t'espera! Segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
+            "L'últim regal t'espera! Segueix la pista: «Puc veure les estrelles des de la meva posició».",
           );
         }, 1200);
       }
