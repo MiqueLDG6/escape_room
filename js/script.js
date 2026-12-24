@@ -261,9 +261,9 @@ function resume() {
       mission = x.mission;
       progress = x.progress || 0;
 
-      if (progress >= 6) {
-        ending();
-      } else if (progress >= mission) {
+     if (progress >= 6) {
+    finalVictory();
+} else if (progress >= mission) {
         startMission(progress + 1);
       } else {
         transition(mission, true);
@@ -289,7 +289,7 @@ function startMission(n) {
   else if (n === 4) m4Intro();
   else if (n === 5) m5Intro();
   else if (n === 6) m6Intro();
-  else ending();
+  else finalScreen();
 }
 
 // ======================================
@@ -530,7 +530,7 @@ function m1Pass() {
 
         ${dialogue(
           "Rumi",
-          "RITME! Aquesta paraula ens indica que el segon missatge és una contrasenya. Ja gairebé ho tenim!",
+          "RITME! Aquesta paraula ens indica que la contrasenya a descobrir està relacionada amb la música. Ja gairebé ho tenim!",
           "Continua",
           "wordChallenge('✦ ☾ ♣ ●','RUMI','La contrasenya secreta','m1Win')",
         )}
@@ -541,7 +541,7 @@ function m1Win() {
   winMission(
     1,
     "Has desxifrat els missatges i el segell t’ha revelat el primer fragment.",
-    "[PISTA DEL REGAL 1]",
+    "Per trobar el primer regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
   );
 }
 
@@ -683,7 +683,7 @@ function memoryTap(i) {
       winMission(
         2,
         "Has superat l’entrenament de memòria de Mira i has recuperat el segon fragment.",
-        "[PISTA DEL REGAL 2]",
+        "Per trobar el segon regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
       );
     } else {
       memLen++;
@@ -788,7 +788,7 @@ function m3Win() {
   winMission(
     3,
     "Zoey ha convertit el concert en una explosió d’energia i ha recuperat el tercer fragment.",
-    "[PISTA DEL REGAL 3]",
+    "Per trobar el tercer regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
   );
 }
 
@@ -910,7 +910,7 @@ function findObj(i) {
         winMission(
           4,
           "Has descobert tots els dimonis amagats i recuperat el quart fragment.",
-          "[PISTA DEL REGAL 4]",
+          "Per trobar el quart regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
         );
       }, 500);
     }
@@ -920,7 +920,6 @@ function findObj(i) {
     tone(170);
   }
 }
-
 // ======================================
 // MISSIÓ 5: MISTERI DEL HONMOON
 // ======================================
@@ -1026,7 +1025,7 @@ function m5Chest() {
                         winMission(
                             5,
                             'El cofre s’ha obert! A dins hi havia el cinquè fragment del Honmoon.',
-                            '[PISTA DEL REGAL 5]'
+                            'Per trobar el cinquè regal, segueix la pista: «Busca el lloc on la música sona i els llums ballen».'
                         );
                     } else {
                         $('#fb').textContent =
@@ -1381,7 +1380,7 @@ function m6SetupDrag() {
           winMission(
             6,
             "Has reconstruït el Honmoon! Els sis fragments tornen a brillar i la seva màgia protegeix el món!",
-            "[PISTA DEL REGAL 6]",
+            "L'últim regal t'espera! Segueix la pista: «Busca el lloc on la música sona i els llums ballen».",
           );
         }, 1200);
       }
@@ -1455,7 +1454,6 @@ function m6SetupDrag() {
     });
   });
 }
-
 // ======================================
 // FINAL DE CADA MISSIÓ
 // ======================================
@@ -1492,21 +1490,23 @@ function winMission(n, msg, clueText) {
 
   if (n === 6) {
     speaker = "Rumi";
-    dialogueText = "Ets una guerrera de debò! I ara… cap als regals!";
+    dialogueText = "Ets una guerrera de debò! Has reconstruït el Honmoon i has salvat el Nadal!";
   }
 
   shell(`
         <div class="center">
 
             <div class="eyebrow">
-                Fragment recuperat
+                ${n === 6 ? "Victòria final" : "Fragment recuperat"}
             </div>
 
             <span class="victory">
-                💎✨
+                ${n === 6 ? "🌟🎄🌟" : "💎✨"}
             </span>
 
-            <h2>Missió ${n} superada!</h2>
+            <h2>
+                ${n === 6 ? "Has salvat el Nadal!" : `Missió ${n} superada!`}
+            </h2>
 
             <p class="lead">
                 ${msg}
@@ -1544,18 +1544,73 @@ function winMission(n, msg, clueText) {
 
             </div>
 
-            <div class="actions"
-                 style="justify-content:center">
+            <div class="actions" style="justify-content:center">
+    <button class="btn"
+        onclick="${
+          n === 6
+            ? "finalVictory()"
+            : `startMission(${n + 1})`
+        }">
+        ${n === 6 ? "Veure la victòria final" : "Continua l’aventura"} →
+    </button>
+</div>
 
+        </div>
+    `);
+}
+
+// ======================================
+// PANTALLA FINAL DE VICTÒRIA
+// ======================================
+
+function finalVictory() {
+    tone(1040, 0.5);
+
+    shell(`
+        <div class="center">
+
+            <div class="eyebrow">
+                Missió completada · Final de l’aventura
+            </div>
+
+            <span class="victory">🏆✨🎉</span>
+
+            <h2>Ho hem aconseguit!</h2>
+
+            <p class="lead">
+                Has superat les sis missions, has reconstruït
+                el Honmoon i has salvat el món!
+            </p>
+
+            <div class="dialogue">
+                <div class="avatar">
+                    <img
+                        src="${characterImage("Rumi")}"
+                        alt="${cast.Rumi.name}"
+                        onerror="this.style.display='none'"
+                    >
+                </div>
+
+                <div>
+                    <div class="speaker">${cast.Rumi.name}</div>
+                    <div class="bubble">
+                        Ets una autèntica llegenda!
+                        Gràcies a tu, la màgia del Honmoon
+                        tornarà a protegir-nos. Ara sí:
+                        toca celebrar-ho!
+                    </div>
+                </div>
+            </div>
+
+            <p class="lead">
+                🎄 Bon Nadal i enhorabona, guerrera! 💜
+            </p>
+
+            <div class="actions" style="justify-content:center">
                 <button class="btn"
-                    onclick="${
-                      n === 6 ? "ending()" : `startMission(${n + 1})`
-                    }">
-
-                    ${n === 6 ? "Celebra la victòria" : "Continua l’aventura"} →
-
+                    onclick="localStorage.removeItem('honmoon-progress'); intro();">
+                    Tornar a començar ↻
                 </button>
-
             </div>
 
         </div>
@@ -1575,14 +1630,14 @@ function transition(n, resumed = false) {
   else if (n === 4) m4Intro();
   else if (n === 5) m5Intro();
   else if (n === 6) m6Intro();
-  else ending();
+  else finalScreen();
 }
 
 // ======================================
-// FINAL DE L'AVENTURA
+// PANTALLA FINAL
 // ======================================
 
-function ending() {
+function finalScreen() {
   mission = 6;
   progress = 6;
 
@@ -1609,105 +1664,51 @@ function ending() {
                 K-Pop et nomenen membre honorífica de l'equip!
             </p>
 
-            ${dialogue(
-              "Rumi",
-              "Ho has aconseguit! Ets una guerrera honorífica del Honmoon!",
-              "Següent",
-              "endingTio()",
-            )}
+            <div class="dialogue">
 
-        </div>
-    `);
-}
+                <div class="avatar">
+                    <img
+                        src="${characterImage("Rumi")}"
+                        alt="Rumi"
+                        onerror="this.style.display='none'"
+                    >
+                </div>
 
-function endingTio() {
-  shell(`
-        <div class="center">
-
-            <div class="eyebrow">
-                Una última sorpresa...
-            </div>
-
-            <span class="victory">
-                🎁🎄🥕
-            </span>
-
-            <h2>
-                Els regals t'esperen!
-            </h2>
-
-            ${dialogue(
-              "Tió",
-              "Molt bona feina, guerrera! Ara sí: després de tanta aventura, toca trobar els sis regals! I si algú ha vist la meva pastanaga...",
-              "Anem a buscar-los!",
-              "showGifts()",
-            )}
-
-        </div>
-    `);
-}
-
-// ======================================
-// PANTALLA DE LES SIS PISTES
-// ======================================
-
-function showGifts() {
-  shell(`
-        <div class="center">
-
-            <div class="eyebrow">
-                La recompensa final
-            </div>
-
-            <span class="victory">
-                🎁🎁🎁
-            </span>
-
-            <h1>
-                Les sis pistes dels regals!
-            </h1>
-
-            <p class="lead">
-                Has salvat el Honmoon! Ara ja pots utilitzar
-                totes les pistes per trobar els teus regals.
-            </p>
-
-            <div class="gift-clues">
-
-                ${[1, 2, 3, 4, 5, 6]
-                  .map(
-                    (n) => `
-                    <div class="hint">
-
-                        <h3>
-                            🎁 Regal ${n}
-                        </h3>
-
-                        <p>
-                            [PISTA DEL REGAL ${n}]
-                        </p>
-
+                <div>
+                    <div class="speaker">
+                        RUMI
                     </div>
-                `,
-                  )
-                  .join("")}
+
+                    <div class="bubble">
+                        Ho has aconseguit! Ets una guerrera honorífica del Honmoon!
+                    </div>
+                </div>
 
             </div>
 
-            <p class="lead">
-                Les Guerreres K-Pop i el Caga Tió
-                t'agraeixen haver salvat el Nadal!
-            </p>
+            <div class="hint">
 
-            <button class="btn"
-                onclick="
-                    localStorage.removeItem('honmoon-progress');
-                    intro();
-                ">
+                <b>La teva última pista!</b><br>
 
-                Tornar a començar
+                L'últim regal t'espera! Segueix la pista:
+                «Busca el lloc on la música sona i els llums ballen».
 
-            </button>
+            </div>
+
+            <div class="actions"
+                 style="justify-content:center">
+
+                <button class="btn"
+                    onclick="
+                        localStorage.removeItem('honmoon-progress');
+                        intro();
+                    ">
+
+                    Tornar a començar
+
+                </button>
+
+            </div>
 
         </div>
     `);
