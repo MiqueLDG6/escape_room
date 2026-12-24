@@ -683,7 +683,7 @@ function memoryTap(i) {
       winMission(
         2,
         "Has superat l’entrenament de memòria de Mira i has recuperat el segon fragment.",
-        "Per trobar el segon regal, segueix la pista: «».",
+        "Per trobar el segon regal, segueix la pista: «Quin ramen mes bo fariem en aixó.».",
       );
     } else {
       memLen++;
